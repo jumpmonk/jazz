@@ -1,0 +1,116 @@
+
+body{
+	layer-background-color: #000000;
+	background-color: #000000;
+	font-family: Verdana, Arial;
+#    font-family: 'Special Elite', cursive;
+	font-size: 13px;
+	color: #cdcdcd;
+}
+
+.nav{
+	padding-left: 0px;
+	padding-top: 14px;
+	padding-bottom: 25;
+	font-size: 15;
+#    font-weight: bold;
+	color: #eeeeee;
+#	font-style: oblique;
+	text-align: center;
+}
+
+.arrows{
+	padding-left: 0px;
+	padding-top: 0px;
+	padding-bottom: 10px;
+	font-size: 30;
+#    font-weight: bold;
+	color: #eeeeee;
+	text-align: center;
+}
+
+.title a:link, .title a:visited {
+	font-size: 16;
+	color: #ffffff;
+	text-align: center;
+}
+
+// .title a:hover {
+// 	color: #222222;
+//}
+
+.copywrite{
+	padding-left: 0px;
+	padding-top: 30px;
+	padding-bottom: 10px;
+#	font-family: Verdana, Arial;
+#    font-family: 'Nunito', sans-serif;
+#	font-size: 13;
+	color: #eeeeee;
+	font-style: regular;
+	text-align: center;
+}
+
+table {
+	padding-left: 0px;
+	padding-top: 15px;
+	padding-bottom: 10px;
+	color: #eeeeee;
+	font-style: regular;
+	text-align: center;
+}
+
+.page {
+	padding-left: 0px;
+	padding-top: 15px;
+	padding-bottom: 10px;
+	font-size: 15px;
+	color: #eeeeee;
+	font-style: regular;
+	text-align: center;
+}
+
+.section_head {
+	font-size: 16px;
+	padding-bottom: 20px;
+	color: #eeeeee;
+	font-style: regular;
+	text-align: center;
+}
+.thumbnail {
+	padding-left: 15;
+	padding-right: 15;
+	padding-top: 40px;
+	padding-bottom: 10px;
+	font-size: 13;
+	color: #eeeeee;
+#	font-style: regular;
+	text-align: center;
+    display: inline-block;
+}
+
+.main-image {
+    width: 100%;
+//    height: auto
+    height: 100%
+	font-size: 14;
+	color: #eeeeee;
+	font-style: regular;
+	text-align: center;
+}
+
+a:visited {
+	color: #999999; 
+	text-decoration: none
+}
+
+a {
+	color: #999999; 
+	text-decoration: none
+}
+
+a:hover {
+#	color: #222222;
+	color: #ffffff; 
+}
+
