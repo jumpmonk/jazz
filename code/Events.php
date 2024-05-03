@@ -14,7 +14,6 @@ class Events extends BaseClass {
         $db = new DB();
         $sql = "select event_id from event_tbl";
         $bind_params = array();
-#        $rows = $db->getRowsWithBindParams($sql, $bind_params);
         $rows = $db->getRowsBySql($sql);
 
         $events = array();
@@ -63,7 +62,6 @@ class Events extends BaseClass {
         $db = new DB();
         $sql = "select distinct(leader_id) from event_tbl";
         $bind_params = array();
-#        $rows = $db->getRowsWithBindParams($sql, $bind_params);
         $rows = $db->getRowsBySql($sql);
 
         $persons = array();

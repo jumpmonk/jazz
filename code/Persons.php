@@ -13,7 +13,6 @@ class Persons extends BaseClass {
         $db = new DB();
         $sql = "select person_id from person_tbl";
         $bind_params = array();
-#        $rows = $db->getRowsWithBindParams($sql, $bind_params);
         $rows = $db->getRowsBySql($sql);
 
         $persons = array();

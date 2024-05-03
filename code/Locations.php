@@ -13,7 +13,6 @@ class Locations extends BaseClass {
         $db = new DB();
         $sql = "select location_id from location_tbl";
         $bind_params = array();
-#        $rows = $db->getRowsWithBindParams($sql, $bind_params);
         $rows = $db->getRowsBySql($sql);
 
         $locations = array();

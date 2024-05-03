@@ -79,7 +79,7 @@ class DisplayMethods {
 
         foreach($collections as $collection) {
             $visibility = $collection->field('visibility');
-            if ($visibility == 'private' && ($_SESSION['logged_in'] != 1)) {
+            if ($visibility == 'private' && (isset($_SESSION['logged_in']) &&$_SESSION['logged_in'] != 1)) {
                  continue;
             }
             $this->renderCollectionLink($collection, $mode);
@@ -104,7 +104,7 @@ class DisplayMethods {
         echo "<div class='section_head'>collection: $name</div>";
 
         foreach($assets as $asset) {
-            $this->renderThumbnail($asset, 'collection', $collection_id);
+            $this->renderThumbnail($asset, 'collection', $collection_id, 0);
         }
     }
 
@@ -477,18 +477,15 @@ class DisplayMethods {
         # render asset_id
         echo "asset id: $asset_id<br>";
 
-        $prev_asset_id = isset($_GET['prev_asset_id']) ? $_GET['prev_asset_id'] : '';
-        $next_asset_id = isset($_GET['next_asset_id']) ? $_GET['next_asset_id'] : '';
-
         # render arrows
         $query_string = $_SERVER['QUERY_STRING'];
         if (preg_match('/asset_id=\d*/', $query_string) ) {           
             echo "<div class='arrows'>";
-            if ($prev_asset_id) {
+            if (isset($prev_asset_id)) {
                 $prev_query_string = preg_replace('/asset_id=\d*/', "asset_id=$prev_asset_id", $query_string);
                 echo "<a href='?$prev_query_string'>&#8637;</a>&nbsp;&nbsp;&nbsp;";
             } 
-            if ($next_asset_id) {
+            if (isset($next_asset_id)) {
                 $next_query_string = preg_replace('/asset_id=\d*/', "asset_id=$next_asset_id", $query_string);
                 echo "<a href='?$next_query_string'>&#8641;</a>";
             }

@@ -13,7 +13,6 @@ class Collections extends BaseClass {
         $db = new DB();
         $sql = "select collection_id from collection_tbl";
         $bind_params = array();
-#        $rows = $db->getRowsWithBindParams($sql, $bind_params);
         $rows = $db->getRowsBySql($sql);
 
         $collections = array();
