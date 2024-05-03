@@ -16,6 +16,10 @@ class DisplayMethods {
     # login subs
     ###
 
+    function assetPathRoot() {
+        return 'https://s3.us-east-2.amazonaws.com/photo.';
+    }
+
     function renderLoginForm() {
         echo "
         <table width='100%' height='100%' >
@@ -381,10 +385,11 @@ class DisplayMethods {
         if (! $asset->displayable()) { return; }
         $asset_id = $asset->primaryKey();
         $thumbnail_image_path = $asset->field("thumbnail_image_path");
+        $asset_path_root = $this->assetPathRoot();
         echo '<div class="thumbnail">';
         if ($date) { echo "$date<br>"; }
         echo "<a href=?asset_id=$asset_id&mode=$mode&id=$id>";
-        echo "<img src=/photo/$thumbnail_image_path>";
+        echo "<img src=$asset_path_root$thumbnail_image_path>";
         echo "</a>";
         echo "</div>";
     }
@@ -435,14 +440,16 @@ class DisplayMethods {
         $large_image_path = $asset->field("large_image_path");
         $file_type  = $asset->field('file_type');
 
+        $asset_path_root = $this->assetPathRoot();
+
         if ($file_type == 'm4v') {
             echo '<div class="main_image">';
-            echo "<video controls src='/photo/$large_image_path'></video>";
+            echo "<video controls src=$asset_path_root$large_image_path></video>";
             echo "</div><br/>";
         } else {
             echo '<div class="main_image">';
             echo "<a href='?$id_field=$id'>";
-            echo "<img src=/photo/$large_image_path>";
+            echo "<img src=$asset_path_root$large_image_path>";
             echo "</a>";
             echo "</div><br/>";
         }
