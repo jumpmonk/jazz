@@ -5,7 +5,7 @@
 <head>
     <title>jazz.bengreen.net</title>
     <link rel="shortcut icon" href="favicon_4.png">
-    <link rel="stylesheet" href="http://jazz.bengreen.net/css/style.css" type="text/css"/>
+    <link rel='stylesheet' href='/css/style.css' type='text/css'/>
     <link href='https://fonts.googleapis.com/css?family=Special+Elite' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Nunito' rel='stylesheet' type='text/css'>
 </head>

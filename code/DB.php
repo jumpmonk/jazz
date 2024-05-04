@@ -1,14 +1,14 @@
+<?php # require_once $_SERVER['DOCUMENT_ROOT'].'/code/Config.php' ?>
 
 <?php
 
 class DB {
-    private $dbhost = "photo.ctoacamemfxp.us-east-2.rds.amazonaws.com";
-    private $dbport = "3306";
-    private $dbname = "photo";
-    private $charset = 'utf8';
 
     protected function dbConnect() {
-	$db = new mysqli("{$this->dbhost}", getenv("jazz_db_user"), getenv("jazz_db_pw"), "{$this->dbname}", "{$this->dbport}");
+
+    $config = new Config();
+
+	$db = new mysqli("$config->db_host", getenv("jazz_db_user"), getenv("jazz_db_pw"), "$config->db_name", "$config->db_port");
         if($db->connect_errno > 0){
             die('Unable to connect to database [' . $db->connect_error . ']');
         }
