@@ -97,6 +97,8 @@ table {
 	color: #eeeeee;
 	font-style: regular;
 	text-align: center;
+    background-color: #ffffff;
+    padding: 4px;
 }
 
 a:visited {

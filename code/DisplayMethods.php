@@ -237,7 +237,7 @@ class DisplayMethods {
             uasort($events, array('DisplayMethods', 'dateSort'));
             foreach($events as $event) {
                 $type = $event->field("type");
-                if ($type == 'music show') {
+                if ($type == 'music show' || $type == 'pool tournament') {
                     $this->renderEventName($event, 0);
                 }
             }
@@ -444,11 +444,11 @@ class DisplayMethods {
         $config = new Config;
 
         if ($file_type == 'm4v') {
-            echo '<div class="main_image">';
+            echo '<div class="main-image">';
             echo "<video controls src=$config->asset_path_root$large_image_path></video>";
             echo "</div><br/>";
         } else {
-            echo '<div class="main_image">';
+            echo '<div class="main-image">';
             echo "<a href='?$id_field=$id'>";
             echo "<img src=$config->asset_path_root$large_image_path>";
             echo "</a>";
