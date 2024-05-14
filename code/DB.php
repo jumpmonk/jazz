@@ -6,12 +6,20 @@ class DB {
 
     protected function dbConnect() {
 
-    $config = new Config();
+        $config = new Config();
 
-	$db = new mysqli("$config->db_host", getenv("jazz_db_user"), getenv("jazz_db_pw"), "$config->db_name", "$config->db_port");
+    	$db = new mysqli(
+            "$config->db_host",
+            getenv("jazz_db_user"),
+            getenv("jazz_db_pw"),
+            "$config->db_name",
+            "$config->db_port"
+        );
+
         if($db->connect_errno > 0){
             die('Unable to connect to database [' . $db->connect_error . ']');
         }
+
         return($db);
     }
 
